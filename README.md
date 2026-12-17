@@ -81,6 +81,8 @@ PHP 7.4+ (8.x supported) · MySQL / MariaDB · jQuery and Bootstrap 3 · MathJax
 
 This repository holds the project documentation and design material. Diagram sources are in [`docs/images/_src`](docs/images/_src) (HTML, re-rendered with a headless browser) so the visuals can be edited.
 
-## Licence and contact
+## Version and contact
 
-Add your licence and contact details here.
+Version: 2.0
+Contact: dosumuololade.u@gmail.com
+Owner: DUO
