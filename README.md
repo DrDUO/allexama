@@ -86,3 +86,6 @@ This repository holds the project documentation and design material. Diagram sou
 Version: 2.0
 Contact: dosumuololade.u@gmail.com
 Owner: DUO
+
+## License
+_© 2026 DUO. All Rights Reserved_
