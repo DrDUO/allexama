@@ -1,0 +1,51 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"></head>
+<body class="dark">
+<div class="title"><div class="row"><img src="assets/logo-mark.png"><h1>Allexama <span>System Architecture</span></h1></div>
+<p>Five layers, four portals, one offline marking engine. Everything runs on a plain PHP + MySQL server, with no internet and no external AI service.</p></div>
+<div class="stage"><div class="world" id="w"></div></div>
+<svg class="lines" id="ln"></svg><div id="lay"></div><div id="cards"></div>
+<div class="foot">ALLEXAMA  ·  LAYERED ARCHITECTURE  ·  PHP · MySQL · JavaScript  ·  OFFLINE-FIRST</div>
+<script src="iso.js"></script>
+<script>
+const W=900,D=300,H=18,GAP=150;
+const layers=[
+ {name:'Platform & security foundation',color:'#10B981',desc:'PHP 7.4+/8, Apache or Nginx, MySQL/MariaDB. Sessions, CSRF tokens, bcrypt, security headers. Fonts, icons, MathJax, dictionary and PDF library are bundled, so nothing needs internet.',
+  items:[['PHP runtime','7.4+ / 8.x'],['Web server','Apache · Nginx'],['MySQL','MariaDB'],['Security shell','CSRF · bcrypt'],['Offline assets','fonts · MathJax'],['PWA shell','static cache']]},
+ {name:'Data & storage',color:'#F59E0B',desc:'Identity, academic structure, question bank (sources and four question types), exam runtime, marked scripts with reasons, and audit trails. Pictures and uploads sit in a controlled file store.',
+  items:[['Identity','students · staff'],['Academic','faculty · dept · course'],['Question bank','sources · 4 types'],['Exam runtime','papers · answers'],['Results','scripts · reasons'],['Audit','overrides · logs']]},
+ {name:'Assessment engine',color:'#0EA5A4',desc:'One marking engine for every question type. Each grader returns marks plus the reason, so every mark can be explained. Pure PHP, no external AI service.',
+  items:[['MCQ grader','exact match'],['Fill-in grader','blanks · synonyms'],['Written grader','key points'],['Diagram matcher','shapes · arrows'],['Math equivalence','2x+3 = 3+2x'],['Language tools','typo · stems · thesaurus']]},
+ {name:'Application services',color:'#7C5CFC',desc:'Exam Builder and paper composer (random picks per source), attempt runtime with autosave and auto-submit, review and re-mark, reporting and Excel / PDF export, and institution-wide analytics.',
+  items:[['Exam Builder','sources · schedule'],['Paper composer','pick N per source'],['Attempt runtime','autosave · timer'],['Review & re-mark','lecturer control'],['Reporting','Excel · PDF'],['Analytics','stats · item analysis']]},
+ {name:'Portals',color:'#0D6EFD',desc:'Four role-based web portals share one design system: Student exam room, Lecturer Exam Studio, Admin control room, and the Management registry.',
+  items:[['Student','exam room'],['Lecturer','Exam Studio'],['Admin','control room'],['Management','registry']]}
+];
+const world=document.getElementById('w');
+world.style.cssText='width:'+W+'px;height:'+D+'px;transform:translate(300px,672px) rotateX(66deg) rotateZ(-32deg)';
+const all=[],slabs=[];
+layers.forEach((L,i)=>{
+  const z=i*GAP;
+  const s=box(world,{x:0,y:0,w:W,d:D,h:H,z:z,color:L.color,opacity:.28,r:14,topExtra:`border:2px solid ${L.color};box-shadow:0 0 40px ${L.color}66 inset`});
+  slabs.push(s);
+  const n=L.items.length,gap=18,mw=(W-(n+1)*gap)/n,md=150;
+  L.items.forEach((it,k)=>{
+    const b=box(world,{x:gap+k*(mw+gap),y:112,w:mw,d:md,h:i===4?44:36,z:z+H,color:L.color,r:9,label:it[0],sub:it[1]});
+    all.push(b);
+  });
+});
+/* glowing pillars between layers */
+for(let i=0;i<4;i++){[[12,12],[W-28,12],[12,D-28],[W-28,D-28]].forEach(p=>{box(world,{x:p[0],y:p[1],w:16,d:16,h:GAP-H-2,z:i*GAP+H,color:layers[i+1].color,opacity:.55})});}
+requestAnimationFrame(()=>{
+  const lay=document.getElementById('lay');labels(lay,all);
+  const cards=document.getElementById('cards'),svg=document.getElementById('ln');let lines='';
+  layers.forEach((L,i)=>{
+    const r=slabs[i]._top.getBoundingClientRect();
+    const cy=r.top+r.height/2, ax=r.right-6;
+    const c=document.createElement('div');c.className='card';c.style.left='1290px';c.style.width='560px';
+    c.innerHTML=`<h3><i style="background:${L.color}"></i>${String(5-i).padStart(2,'0')} · ${L.name}</h3><p>${L.desc}</p>`;
+    cards.appendChild(c);const h=c.offsetHeight;c.style.top=(cy-h/2-i*0)+'px';
+    lines+=`<path d="M${ax-60},${cy} L1272,${cy}" stroke="${L.color}" stroke-width="2" stroke-dasharray="3 6" fill="none"/><circle cx="${ax-60}" cy="${cy}" r="5" fill="${L.color}"/>`;
+  });
+  svg.innerHTML=lines;
+});
+</script></body></html>

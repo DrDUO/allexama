@@ -1,0 +1,18 @@
+/* Light product UI used inside the 3D screenshots (mirrors the real Allexama design tokens) */
+.win{position:absolute;background:#F2F5FB;border-radius:20px;overflow:hidden;box-shadow:0 60px 120px -30px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.10);color:#0A1020;font-family:"Figtree",sans-serif}
+.chrome{height:44px;background:#E8EDF7;display:flex;align-items:center;gap:8px;padding:0 16px;border-bottom:1px solid #D6DEEE}
+.chrome i{width:12px;height:12px;border-radius:50%;display:block}.chrome .u{margin-left:16px;flex:1;max-width:520px;height:26px;border-radius:99px;background:#fff;font:600 12.5px/26px Figtree;color:#5C6880;padding:0 14px}
+.lg{display:inline-block;background:#fff;border:1px solid #E2E8F3;color:#2A3448;border-radius:10px;padding:7px 14px;font:700 13px Figtree}
+.btn{display:inline-flex;align-items:center;gap:7px;border-radius:11px;padding:9px 16px;font:700 13.5px Figtree;border:1px solid #CFD8E8;background:#fff;color:#2A3448}
+.btn.p{background:linear-gradient(180deg,#2F82FF,#0D6EFD);border-color:#0A58CA;color:#fff;box-shadow:0 8px 16px -8px rgba(13,110,253,.7)}
+.btn.ok{background:linear-gradient(180deg,#22B26B,#0F9D58);border-color:#0C8049;color:#fff}
+.panelx{background:#fff;border:1px solid #E2E8F3;border-radius:16px;box-shadow:0 2px 4px rgba(10,16,32,.04),0 10px 24px -14px rgba(13,60,160,.25)}
+.ph{display:flex;align-items:center;gap:10px;padding:13px 18px;border-bottom:1px solid #EEF2F9;font:800 15.5px "Bricolage Grotesque"}
+.ph .ic{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;color:#fff;font:700 13px Figtree}
+.pb{padding:16px 18px}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:4px 11px;font:700 12px Figtree}
+.c-blue{background:#EAF2FF;color:#0A58CA}.c-green{background:#E6F6EE;color:#0F9D58}.c-amber{background:#FFF3DD;color:#B26A00}.c-violet{background:#EFEAFF;color:#6B3FE0}.c-red{background:#FDECEA;color:#D92D20}.c-teal{background:#DDF6F5;color:#0B8483}.c-gray{background:#EEF2F9;color:#5C6880}
+.lab{font:700 11.5px Figtree;letter-spacing:.07em;text-transform:uppercase;color:#8B97AE}
+.field{border:1.5px solid #CFD8E8;background:#fff;border-radius:11px;padding:10px 13px;font:600 14px Figtree;color:#0A1020}
+.t3d{position:absolute;transform-style:preserve-3d}
+.shadow3{box-shadow:0 40px 80px -24px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.12)}

@@ -1,0 +1,60 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css">
+<style>.pill{position:absolute;transform:translate(-50%,-50%);font:800 13px "Figtree";letter-spacing:.1em;text-transform:uppercase;padding:6px 14px;border-radius:99px;color:#fff;box-shadow:0 8px 20px -8px #000;z-index:4;white-space:nowrap}
+.rule{display:flex;gap:12px;margin:0 0 11px}.rule b{flex:none;width:26px;height:26px;border-radius:8px;background:linear-gradient(145deg,#4B97FF,#0D6EFD);display:grid;place-items:center;font:800 13px "Figtree"}.rule span{font:500 13.5px/1.4 "Figtree";color:#B4BFD6}.rule span em{font-style:normal;color:#fff;font-weight:700}
+.key{position:absolute;left:70px;bottom:78px;font:600 13px "Figtree";color:#8FA0C0;z-index:5}.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px;background:linear-gradient(145deg,#6EA8FE,#0D6EFD)}</style></head>
+<body class="dark">
+<div class="title"><div class="row"><img src="assets/logo-mark.png"><h1>Allexama <span>Framework Design</span></h1></div>
+<p>A modular, dependency-light PHP framework: one bootstrap, one marking contract, shared libraries, and thin role portals on top.</p></div>
+<div class="stage"><div class="world" id="w"></div></div>
+<svg class="lines" id="ln"><defs></defs></svg><div id="lay"></div><div id="cards"></div>
+<div class="key"><i></i>Block height = size of the module (lines of code, portals = lines of PHP across all their pages)</div>
+<div class="foot">ALLEXAMA  ·  FRAMEWORK &amp; MODULE MAP  ·  ax_ core libraries  ·  axa_ admin toolkit</div>
+<script src="iso.js"></script>
+<script>
+const W=1000,D=720;
+const hh=(n,k)=>18+Math.sqrt(n)*(k||1.6);
+const dist={
+ portals:{c:'#0D6EFD',x:20,y:14,w:960,d:160,name:'Role portals',items:[['Student','exam room',2100],['Lecturer','Exam Studio',3993],['Admin','control room',3610],['Management','registry',2663]]},
+ runtime:{c:'#7C5CFC',x:20,y:214,w:310,d:230,name:'Exam runtime',items:[['exam_portal','',378],['exe2','',104],['attempt','',40]]},
+ engine:{c:'#0EA5A4',x:350,y:214,w:350,d:230,name:'Assessment engine',items:[['grader','',438],['mathx','',302],['diagram','',165]]},
+ content:{c:'#F59E0B',x:720,y:214,w:260,d:230,name:'Question I/O',items:[['qio','',468],['xlsx','',34]]},
+ core:{c:'#10B981',x:20,y:484,w:390,d:230,name:'Core & security',items:[['boot','',57],['ui','',315],['connect','',21]]},
+ report:{c:'#EC4899',x:430,y:484,w:550,d:230,name:'Reporting & analytics',items:[['script_view','',227],['admin_lib','',346],['charts','',94],['pdf','',18]]}
+};
+
+const world=document.getElementById('w');
+world.style.cssText=`width:${W}px;height:${D}px;transform:translate(120px,300px) rotateX(58deg) rotateZ(-23deg)`;
+const floor=box(world,{x:-30,y:-30,w:W+60,d:D+60,h:6,z:-6,color:'#162036',opacity:.9,r:20});
+const all=[],plates={};
+for(const k in dist){const P=dist[k];
+  const pl=box(world,{x:P.x,y:P.y,w:P.w,d:P.d,h:6,z:0,color:P.c,opacity:.30,r:14,topExtra:`border:2px solid ${P.c};`});plates[k]=pl;
+  const n=P.items.length,g=16,mw=(P.w-(n+1)*g)/n,md=Math.min(P.d-70,k==='portals'?100:110);
+  P.items.forEach((it,i)=>{
+    const big=k==='portals';
+    all.push(box(world,{x:P.x+g+i*(mw+g),y:P.y+(P.d-md)/2-6,w:mw,d:md,h:hh(it[2],big?1.9:1.5),z:6,color:P.c,r:8,label:it[0],sub:it[1]}));
+  });
+}
+requestAnimationFrame(()=>{
+  const lay=document.getElementById('lay'),svg=document.getElementById('ln');
+  labels(lay,all);
+  const anchor={};
+  const proj=(x,y,z)=>{const q=document.createElement('div');q.style.cssText=`position:absolute;left:${x}px;top:${y}px;width:1px;height:1px;transform:translateZ(${z}px)`;world.appendChild(q);const r=q.getBoundingClientRect();return [r.left,r.top]};
+  for(const k in dist){const P=dist[k];const c=proj(P.x+P.w/2,P.y+P.d/2,6),f=proj(P.x+P.w/2,P.y+P.d-(k==='portals'?16:24),6);anchor[k]=[c[0],c[1]];
+    const p=document.createElement('div');p.className='pill';p.style.background=P.c;p.style.left=f[0]+'px';p.style.top=f[1]+'px';p.textContent=P.name;lay.appendChild(p);}
+  const flows=[['portals','runtime'],['portals','content'],['runtime','engine'],['content','engine'],['engine','report']];
+  let s='<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#B7C4E0"/></marker></defs>';
+  flows.forEach(f=>{const a=anchor[f[0]],b=anchor[f[1]];const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2-40;
+    s+=`<path d="M${a[0]},${a[1]} Q${mx},${my} ${b[0]},${b[1]}" fill="none" stroke="#B7C4E0" stroke-opacity=".38" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#a)"/>`;});
+  svg.innerHTML=s;
+  /* design rules */
+  const rules=[['One bootstrap','Every entry point loads <em>boot.php</em> first: safe sessions, security headers, CSRF on every signed-in request, password helpers, SQL escaping.'],
+  ['One marking contract','Every grader returns the same shape: marks, per-item reasons, confidence, needs-review. The same record feeds the script view, PDF and re-mark.'],
+  ['Thin portals, shared libraries','Portals only compose pages. Logic lives in <em>inc/</em> (ax_ core, axa_ admin) so Student, Lecturer, Admin and PDF use identical code.'],
+  ['Safe data access','Tables are read one at a time and merged in PHP, so mixed collations never break a query. Related rows are fetched in batches.'],
+  ['Offline by design','Fonts, icons, MathJax, dictionary, thesaurus and PDF library are bundled. Charts are server-side SVG. No CDN, no cloud AI.'],
+  ['Re-markable','Answers are stored raw, so correcting a question and pressing Re-mark updates every script; lecturer adjustments are preserved.']];
+  const c=document.createElement('div');c.className='card';c.style.cssText='left:1330px;top:104px;width:520px;padding:20px 22px';
+  c.innerHTML='<h3 style="margin-bottom:14px"><i style="background:#0D6EFD"></i>Framework design rules</h3>'+rules.map((r,i)=>`<div class="rule"><b>${i+1}</b><span><em>${r[0]}.</em> ${r[1]}</span></div>`).join('');
+  document.getElementById('cards').appendChild(c);
+});
+</script></body></html>

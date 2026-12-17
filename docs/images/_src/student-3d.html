@@ -1,0 +1,102 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><link rel="stylesheet" href="uimock.css">
+<style>
+.rig{position:absolute;left:210px;top:150px;width:1180px;height:780px;transform-style:preserve-3d;transform:rotateX(9deg) rotateY(-17deg) rotateZ(1.2deg)}
+.stage{perspective:2600px;perspective-origin:45% 40%}
+.side{position:absolute;left:0;top:44px;bottom:0;width:300px;background:#fff;border-right:1px solid #E2E8F3;padding:16px}
+.pal{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:8px 0 14px}
+.pal b{height:34px;border-radius:10px;display:grid;place-items:center;font:800 13px Figtree;background:#EEF2F9;color:#5C6880;border:1.5px solid transparent}
+.pal b.a{background:#0D6EFD;color:#fff}.pal b.f{background:#F59E0B;color:#fff}.pal b.c{background:#fff;border-color:#0D6EFD;color:#0D6EFD;box-shadow:0 0 0 4px rgba(13,110,253,.22)}
+.ph2{font:800 13px Figtree;display:flex;align-items:center;gap:8px;color:#2A3448}.ph2 span{margin-left:auto;font:700 12px Figtree;color:#8B97AE}
+.main{position:absolute;left:300px;right:0;top:44px;bottom:0;padding:22px 26px}
+.sec{display:flex;gap:10px;margin-bottom:18px}.sec div{flex:1;border-radius:14px;padding:11px 14px;background:#fff;border:1px solid #E2E8F3;font:800 13.5px Figtree;display:flex;align-items:center;gap:9px}
+.sec div small{display:block;font:600 11.5px Figtree;color:#8B97AE}.sec div.on{border-color:#F59E0B;box-shadow:0 0 0 3px rgba(245,158,11,.2)}
+.qtxt{font:600 22px/1.5 "Figtree";color:#0A1020;margin:14px 0 18px}.blank{display:inline-block;min-width:200px;border-bottom:3px solid #0D6EFD;color:#0D6EFD;font-weight:800;text-align:center;padding:0 10px}
+.ring{width:150px;height:150px}
+.key{display:grid;place-items:center;height:42px;border-radius:10px;background:#fff;border:1px solid #D6DEEE;font:700 17px "Figtree";color:#0A1020;box-shadow:0 2px 0 #D6DEEE}
+.key.o{background:#EAF2FF;color:#0A58CA}.key.g{background:#0D6EFD;color:#fff;border-color:#0A58CA}
+.tabs{display:flex;gap:6px;margin-bottom:10px}.tabs span{padding:5px 10px;border-radius:99px;font:700 12px Figtree;background:#EEF2F9;color:#5C6880}.tabs span.on{background:#0D6EFD;color:#fff}
+.nd{position:absolute;font:700 12.5px Figtree;text-align:center;border:2px solid #0D6EFD;background:#EAF2FF;color:#0A58CA}
+.cap{position:absolute;z-index:5;left:70px;bottom:46px;width:520px}
+.cap h2{font:800 30px "Bricolage Grotesque";letter-spacing:-.01em}.cap p{font:500 16px/1.5 Figtree;color:#A9B7D3;margin-top:8px}
+.tag{position:absolute;z-index:5;right:70px;bottom:46px;display:flex;gap:10px}.tag span{font:700 13px Figtree;color:#CFE0FF;border:1px solid rgba(255,255,255,.18);background:rgba(13,19,32,.7);padding:8px 14px;border-radius:99px}
+</style></head>
+<body class="dark">
+<div class="title"><div class="row"><img src="assets/logo-mark.png"><h1>Student <span>Exam Room</span></h1></div>
+<p>Four question types in one calm screen: sections, live timer, autosave, math keypad and a diagram builder.</p></div>
+<div class="stage"><div class="rig">
+
+ <!-- main window -->
+ <div class="win t3d" style="left:0;top:0;width:1180px;height:780px">
+  <div class="chrome"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i><div class="u">&#128274; allexama.local / exam room</div></div>
+  <div class="side">
+   <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px"><img src="assets/logo-mark.png" width="34" height="34"><div><b style="font:800 15px Figtree">Adaeze Okafor</b><div style="font:600 12px Figtree;color:#8B97AE">Matric 230194033 · CSC 201</div></div></div>
+   <div class="lab" style="margin-bottom:6px">Question palette</div>
+   <div class="ph2"><span style="margin:0;color:#0D6EFD">&#9679;</span> Multiple choice <span>10 / 10</span></div>
+   <div class="pal"><b class="a">1</b><b class="a">2</b><b class="a">3</b><b class="a">4</b><b class="a">5</b><b class="a">6</b><b class="a">7</b><b class="a">8</b><b class="a">9</b><b class="a">10</b></div>
+   <div class="ph2"><span style="margin:0;color:#F59E0B">&#9679;</span> Fill in the blank <span>3 / 9</span></div>
+   <div class="pal"><b class="a">11</b><b class="a">12</b><b class="c">13</b><b>14</b><b class="f">15</b><b>16</b><b>17</b><b>18</b><b>19</b></div>
+   <div class="ph2"><span style="margin:0;color:#0F9D58">&#9679;</span> Written answer <span>0 / 10</span></div>
+   <div class="pal"><b>20</b><b>21</b><b>22</b><b>23</b><b>24</b><b>25</b><b>26</b><b>27</b><b>28</b><b>29</b></div>
+   <div class="ph2"><span style="margin:0;color:#7C5CFC">&#9679;</span> Diagram <span>0 / 11</span></div>
+   <div class="pal"><b>30</b><b>31</b><b>32</b><b>33</b><b>34</b></div>
+   <div style="display:flex;gap:14px;font:600 11.5px Figtree;color:#5C6880;margin-top:6px"><span><b style="color:#0D6EFD">&#9632;</b> Answered</span><span><b style="color:#F59E0B">&#9632;</b> Flagged</span><span><b style="color:#B8C3D9">&#9632;</b> Not yet</span></div>
+  </div>
+  <div style="position:absolute;left:300px;right:0;top:44px;height:62px;background:#fff;border-bottom:1px solid #E2E8F3;display:flex;align-items:center;gap:14px;padding:0 26px">
+    <b style="font:800 19px 'Bricolage Grotesque'">CSC 201 &middot; Data Structures &amp; Algorithms</b><span class="chip c-green">&#10003; All changes saved</span>
+    <span style="margin-left:auto" class="btn p">&#10148; Submit</span>
+  </div>
+  <div class="main" style="top:106px">
+   <div class="sec">
+     <div><span style="color:#0D6EFD">&#9679;</span><span>Multiple choice<small>10 questions</small></span></div>
+     <div class="on"><span style="color:#F59E0B">&#9679;</span><span>Fill in the blank<small>9 questions</small></span></div>
+     <div><span style="color:#0F9D58">&#9679;</span><span>Written answer<small>10 questions</small></span></div>
+     <div><span style="color:#7C5CFC">&#9679;</span><span>Diagram<small>11 questions</small></span></div>
+   </div>
+   <div style="height:8px;border-radius:99px;background:#E2E8F3;overflow:hidden"><div style="width:35%;height:100%;background:linear-gradient(90deg,#4B97FF,#0D6EFD)"></div></div>
+   <div style="display:flex;justify-content:space-between;margin-top:8px;font:700 13px Figtree;color:#5C6880"><span>Question 13 of 40</span><span>3 marks</span></div>
+   <div class="panelx" style="margin-top:14px"><div class="pb" style="padding:22px 28px">
+    <div style="display:flex;gap:10px;align-items:center"><span class="chip c-amber">Fill in the blank</span><span class="chip c-gray">&#9873; Flag for review</span></div>
+    <div class="qtxt">The worst-case time complexity of binary search on a sorted array of <i>n</i> items is <span class="blank">O(log n)</span> .</div>
+    <div style="display:flex;gap:12px;align-items:center"><span class="btn">&#8592; Previous</span><span class="btn p">Next &#8594;</span><span class="chip c-blue" style="margin-left:auto">fx Math keypad</span></div>
+   </div></div>
+  </div>
+ </div>
+
+ <!-- floating: timer -->
+ <div class="t3d shadow3" style="left:930px;top:-60px;width:260px;transform:translateZ(150px);background:#fff;border-radius:22px;padding:18px 20px;display:flex;align-items:center;gap:16px;color:#0A1020;font-family:Figtree">
+   <svg class="ring" viewBox="0 0 150 150" style="width:96px;height:96px"><circle cx="75" cy="75" r="62" fill="none" stroke="#E2E8F3" stroke-width="12"/><circle cx="75" cy="75" r="62" fill="none" stroke="#0D6EFD" stroke-width="12" stroke-linecap="round" stroke-dasharray="390" stroke-dashoffset="120" transform="rotate(-90 75 75)"/><text x="75" y="84" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="28" fill="#0A1020">28:41</text></svg>
+   <div><b style="font:800 16px Figtree">Time left</b><div style="font:500 12.5px/1.35 Figtree;color:#5C6880;margin-top:4px">Your script submits itself when this reaches zero.</div></div>
+ </div>
+
+ <!-- floating: math keypad -->
+ <div class="t3d shadow3" style="left:330px;top:500px;width:470px;transform:translateZ(120px);background:#fff;color:#0A1020;border-radius:20px;padding:16px 18px;font-family:Figtree">
+   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><b style="font:800 15px 'Bricolage Grotesque'">Math keypad</b><span class="chip c-blue">formulas match by meaning</span></div>
+   <div class="tabs"><span class="on">Basic</span><span>Variables</span><span>Greek</span><span>Trig</span><span>Calculus</span><span>Sets</span></div>
+   <div style="display:grid;grid-template-columns:repeat(8,1fr);gap:7px">
+     <div class="key">7</div><div class="key">8</div><div class="key">9</div><div class="key o">&divide;</div><div class="key o">(</div><div class="key o">)</div><div class="key o">x&sup2;</div><div class="key o">&radic;</div>
+     <div class="key">4</div><div class="key">5</div><div class="key">6</div><div class="key o">&times;</div><div class="key o">log</div><div class="key o">&pi;</div><div class="key o">&sum;</div><div class="key o">&int;</div>
+     <div class="key">1</div><div class="key">2</div><div class="key">3</div><div class="key o">&minus;</div><div class="key o">&le;</div><div class="key o">&ge;</div><div class="key o">&ne;</div><div class="key o">&infin;</div>
+     <div class="key">0</div><div class="key">.</div><div class="key">n</div><div class="key o">+</div><div class="key o">=</div><div class="key g" style="grid-column:span 3">Insert</div>
+   </div>
+ </div>
+
+ <!-- floating: diagram builder -->
+ <div class="t3d shadow3" style="left:830px;top:395px;width:340px;transform:translateZ(80px);background:#fff;color:#0A1020;border-radius:20px;padding:14px 16px;font-family:Figtree">
+   <div style="display:flex;justify-content:space-between;align-items:center"><b style="font:800 15px 'Bricolage Grotesque'">Diagram builder</b><span class="chip c-violet">Q31 &middot; 6 marks</span></div>
+   <div style="font:600 12.5px/1.4 Figtree;color:#5C6880;margin:6px 0 8px">Draw the flowchart for a linear search.</div>
+   <div style="display:flex;gap:6px;margin-bottom:8px"><span class="chip c-gray">Start/End</span><span class="chip c-gray">Process</span><span class="chip c-gray">Decision</span><span class="chip c-blue">Arrow</span></div>
+   <div style="position:relative;height:190px;border-radius:12px;background:repeating-linear-gradient(0deg,#F7F9FE 0 19px,#EAEFF8 19px 20px),#F7F9FE;border:1px solid #E2E8F3">
+     <svg width="308" height="190" style="position:absolute;inset:0"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#0D6EFD"/></marker></defs>
+      <path d="M154 40 V62" stroke="#0D6EFD" stroke-width="2.4" marker-end="url(#ah)" fill="none"/><path d="M154 100 V122" stroke="#0D6EFD" stroke-width="2.4" marker-end="url(#ah)" fill="none"/><path d="M190 82 H248 V150 H202" stroke="#0D6EFD" stroke-width="2.4" marker-end="url(#ah)" fill="none"/></svg>
+     <div class="nd" style="left:114px;top:12px;width:80px;height:28px;border-radius:99px;line-height:24px">Start</div>
+     <div class="nd" style="left:104px;top:62px;width:100px;height:38px;transform:none;line-height:34px;border-radius:4px;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);border:none;background:#0D6EFD;color:#fff">Found?</div>
+     <div class="nd" style="left:114px;top:124px;width:80px;height:30px;line-height:26px;border-radius:99px;background:#E6F6EE;border-color:#0F9D58;color:#0F9D58">End</div>
+     <div class="nd" style="left:208px;top:130px;width:90px;height:34px;line-height:30px;border-radius:8px;background:#fff">Next item</div>
+   </div>
+ </div>
+
+ <!-- floating: toast -->
+ <div class="t3d shadow3" style="left:60px;top:700px;transform:translateZ(170px);background:#0F9D58;color:#fff;border-radius:14px;padding:12px 18px;font:700 14px Figtree">&#10003; Answer saved</div>
+</div></div>
+<div class="tag"><span>Autosave</span><span>Seeded section shuffle</span><span>Flag for review</span><span>Auto-submit</span></div>
+</body></html>

@@ -1,0 +1,95 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"><link rel="stylesheet" href="uimock.css">
+<style>
+.rig{position:absolute;left:250px;top:205px;width:1200px;height:830px;transform-style:preserve-3d;transform:scale(.9) rotateX(8deg) rotateY(14deg) rotateZ(-1deg)}
+.stage{perspective:2600px;perspective-origin:55% 40%}
+.nav{position:absolute;left:0;top:44px;bottom:0;width:206px;background:linear-gradient(180deg,#05070D,#0C111C);padding:16px 12px}
+.nav a{display:flex;align-items:center;gap:10px;color:#AEB8CC;font:700 13.5px Figtree;padding:9px 10px;border-radius:11px;margin-bottom:4px}
+.nav a i{width:26px;height:26px;border-radius:8px;display:block}.nav a.on{background:#0D6EFD;color:#fff}.nav small{display:block;color:#5F6D8A;font:700 10.5px Figtree;letter-spacing:.1em;margin:14px 10px 6px}
+.mn{position:absolute;left:206px;right:0;top:44px;bottom:0;padding:18px 22px}
+.src{display:grid;grid-template-columns:30px 1fr 120px 150px;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid #EEF2F9;font:600 13px Figtree}
+.src:last-child{border:0}.xl{width:30px;height:30px;border-radius:8px;background:#E6F6EE;color:#0F9D58;display:grid;place-items:center;font:800 11px Figtree}
+.step{display:inline-flex;align-items:center;border:1px solid #CFD8E8;border-radius:10px;overflow:hidden;font:800 14px Figtree}.step b{padding:5px 11px;background:#F7F9FE}.step span{padding:5px 14px;color:#0A58CA;background:#fff}
+.tb{display:flex;gap:6px;margin-bottom:12px}.tb span{padding:7px 13px;border-radius:10px;font:700 12.5px Figtree;background:#EEF2F9;color:#5C6880}.tb span.on{background:#0F9D58;color:#fff}
+.kp{display:grid;grid-template-columns:1.2fr 54px 1.6fr;gap:8px;margin-bottom:7px;align-items:center}
+.sw{width:42px;height:24px;border-radius:99px;background:#CFD8E8;position:relative;display:inline-block;vertical-align:middle}.sw::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.opt{display:flex;gap:9px;align-items:center;font:600 13.5px Figtree;margin:7px 0}.rd{width:16px;height:16px;border-radius:50%;border:2px solid #9AA7C0;display:inline-block}.rd.on{border-color:#0D6EFD;background:radial-gradient(#0D6EFD 45%,#fff 50%)}
+.alt{display:inline-block;border-radius:99px;padding:5px 12px;margin:3px 4px 3px 0;font:700 12.5px Figtree;background:#EAF2FF;color:#0A58CA;border:1px dashed #7DB4FF}
+.tile{width:150px;border-radius:16px;background:#fff;color:#0A1020;padding:14px;font:700 13px Figtree}.tile .x{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;color:#fff;font:800 12px Figtree;margin-bottom:10px}
+.thumb{width:62px;height:46px;border-radius:9px;display:inline-block;margin-right:7px}
+.tag{position:absolute;z-index:5;left:70px;bottom:46px;display:flex;gap:10px}.tag span{font:700 13px Figtree;color:#CFE0FF;border:1px solid rgba(255,255,255,.18);background:rgba(13,19,32,.7);padding:8px 14px;border-radius:99px}
+</style></head>
+<body class="dark">
+<div class="title"><div class="row"><img src="assets/logo-mark.png"><h1>Lecturer <span>Exam Studio</span></h1></div>
+<p>One place to schedule, compose and mark: question sources with random picks, four question types, and accepted answers.</p></div>
+<div class="stage"><div class="rig">
+
+ <div class="win t3d" style="left:0;top:0;width:1200px;height:830px">
+  <div class="chrome"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i><div class="u">&#128274; allexama.local / lecturer / exam studio</div></div>
+  <div class="nav">
+    <div style="display:flex;align-items:center;gap:9px;padding:2px 8px 14px"><img src="assets/logo-mark.png" width="32" height="32"><b style="color:#fff;font:800 17px 'Bricolage Grotesque'">Allexama</b></div>
+    <small>WORKSPACE</small>
+    <a><i style="background:rgba(61,139,255,.25)"></i>Dashboard</a><a class="on"><i style="background:rgba(255,255,255,.25)"></i>Exam Studio</a><a><i style="background:rgba(124,92,252,.28)"></i>Results</a><a><i style="background:rgba(245,158,11,.28)"></i>Marking Review</a><a><i style="background:rgba(14,165,164,.28)"></i>Unsubmitted exams</a>
+    <small>PEOPLE</small><a><i style="background:rgba(236,72,153,.28)"></i>Students</a><a><i style="background:rgba(16,185,129,.28)"></i>Activity logs</a>
+  </div>
+  <div class="mn">
+   <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px"><div><b style="font:800 26px 'Bricolage Grotesque'">CSC 201 &middot; Data Structures &amp; Algorithms</b><div style="font:600 13.5px Figtree;color:#5C6880;margin-top:3px">Computer Science &middot; 2026/2027 first semester</div></div><span class="chip c-blue" style="margin-left:14px">&#9719; Scheduled</span><span style="margin-left:auto" class="btn">Download a template</span><span class="btn p">Save changes</span></div>
+
+   <div style="display:grid;grid-template-columns:292px 1fr;gap:16px">
+    <div class="panelx"><div class="ph"><span class="ic" style="background:linear-gradient(145deg,#4B97FF,#0D6EFD)">1</span>Schedule</div><div class="pb">
+      <div class="lab">Opens</div><div class="field" style="margin:4px 0 9px;padding:8px 12px">03 Dec 2026 &nbsp;&middot;&nbsp; 09:00 AM</div>
+      <div class="lab">Closes</div><div class="field" style="margin:4px 0 9px;padding:8px 12px">03 Dec 2026 &nbsp;&middot;&nbsp; 12:00 PM</div>
+      <div class="lab">Minutes per student</div><div class="field" style="margin:4px 0 8px;padding:8px 12px">45</div>
+      <div style="font:600 12px/1.4 Figtree;color:#5C6880">While live, only the open and close times can change, so everyone sits the same paper.</div>
+    </div></div>
+    <div class="panelx"><div class="ph"><span class="ic" style="background:linear-gradient(145deg,#9B7BFF,#6B3FE0)">2</span>Question sources <span class="chip c-violet" style="margin-left:auto">each student gets a random pick from every source</span></div><div class="pb" style="padding-top:6px;padding-bottom:8px">
+      <div class="src"><div class="xl">XLS</div><div><b>CSC201_MCQ.xlsx</b><div style="color:#8B97AE;font-size:11.5px">100 questions in file</div></div><span class="chip c-blue">Multiple choice</span><div style="text-align:right"><span class="step"><b>&minus;</b><span>20</span><b>+</b></span></div></div>
+      <div class="src"><div class="xl">XLS</div><div><b>CSC201_Fill.xlsx</b><div style="color:#8B97AE;font-size:11.5px">60 questions in file</div></div><span class="chip c-amber">Fill in the blank</span><div style="text-align:right"><span class="step"><b>&minus;</b><span>10</span><b>+</b></span></div></div>
+      <div class="src"><div class="xl">XLS</div><div><b>CSC201_Written.xlsx</b><div style="color:#8B97AE;font-size:11.5px">20 questions in file</div></div><span class="chip c-green">Written answer</span><div style="text-align:right"><span class="step"><b>&minus;</b><span>5</span><b>+</b></span></div></div>
+      <div class="src"><div class="xl" style="background:#EFEAFF;color:#6B3FE0">&#9998;</div><div><b>Written in the Studio</b><div style="color:#8B97AE;font-size:11.5px">12 diagram questions</div></div><span class="chip c-violet">Diagram</span><div style="text-align:right"><span class="step"><b>&minus;</b><span>4</span><b>+</b></span></div></div>
+    </div></div>
+   </div>
+
+   <div style="display:grid;grid-template-columns:1fr 320px;gap:16px;margin-top:16px">
+    <div class="panelx"><div class="ph"><span class="ic" style="background:linear-gradient(145deg,#2DD4BF,#0E9F94)">3</span>Write a question</div><div class="pb">
+      <div class="tb"><span>Multiple choice</span><span>Fill in the blank</span><span class="on">Written answer</span><span>Diagram</span></div>
+      <div class="field" style="margin-bottom:12px;font-weight:600">State any three properties of a good algorithm.</div>
+      <div class="lab" style="margin-bottom:6px">Key points &nbsp;&middot;&nbsp; marks &nbsp;&middot;&nbsp; other accepted words</div>
+      <div class="kp"><div class="field" style="padding:7px 11px;border-color:#0D6EFD;box-shadow:0 0 0 3px rgba(13,110,253,.18)">input</div><div class="field" style="padding:7px 11px">1</div><div class="field" style="padding:7px 11px;color:#0A58CA">enter</div></div>
+      <div class="kp"><div class="field" style="padding:7px 11px">output</div><div class="field" style="padding:7px 11px">1</div><div class="field" style="padding:7px 11px;color:#0A58CA">result</div></div>
+      <div class="kp"><div class="field" style="padding:7px 11px">finiteness</div><div class="field" style="padding:7px 11px">1</div><div class="field" style="padding:7px 11px;color:#8B97AE">+ add</div></div>
+      <div style="display:flex;align-items:center;gap:14px;margin-top:10px"><span class="lab" style="margin:0">Attach</span><span class="thumb" style="background:linear-gradient(135deg,#BFD9FF,#6EA8FE)"></span><span class="thumb" style="background:linear-gradient(135deg,#D9CCFF,#9B7BFF)"></span><span class="chip c-gray">Min. words 30</span><span class="chip c-gray">Model answer</span></div>
+    </div></div>
+    <div class="panelx"><div class="ph"><span class="ic" style="background:linear-gradient(145deg,#FF8FB8,#EC4899)">4</span>Marking &amp; results</div><div class="pb">
+      <div style="display:flex;align-items:center;gap:12px"><span class="sw"></span><div><b style="font:800 14px Figtree">Spelling tolerance</b><div style="font:600 12px Figtree;color:#5C6880">Off. Typed answers must be exact.</div></div></div>
+      <div class="lab" style="margin:14px 0 4px">Students see their result as</div>
+      <div class="opt"><span class="rd on"></span>Marks <span style="color:#8B97AE">(60 of 80)</span></div><div class="opt"><span class="rd"></span>A percentage <span style="color:#8B97AE">(75%)</span></div>
+      <div class="chip c-green" style="margin-top:10px">Formulas match by meaning</div>
+    </div></div>
+   </div>
+  </div>
+ </div>
+
+ <!-- floating: suggested alternatives -->
+ <div class="t3d shadow3" style="left:640px;top:672px;width:320px;transform:translateZ(150px);background:#fff;color:#0A1020;border-radius:18px;padding:16px 18px;font-family:Figtree">
+   <div style="display:flex;justify-content:space-between;align-items:center"><b style="font:800 15px 'Bricolage Grotesque'">Suggested alternatives for &ldquo;input&rdquo;</b></div>
+   <div class="lab" style="margin:10px 0 4px">Other forms</div><span class="alt">inputs</span><span class="alt">inputting</span><span class="alt">inputted</span>
+   <div class="lab" style="margin:8px 0 4px">Words that mean the same</div><span class="alt">feed</span><span class="alt">supply</span><span class="alt">enter</span>
+   <div style="font:600 12px Figtree;color:#5C6880;margin-top:8px">Click a chip to add it to &ldquo;Also accepted&rdquo;.</div>
+ </div>
+
+ <!-- floating: paper summary -->
+ <div class="t3d shadow3" style="left:930px;top:-70px;width:300px;transform:translateZ(140px);background:#fff;color:#0A1020;border-radius:22px;padding:16px 20px;font-family:Figtree;display:flex;gap:16px;align-items:center">
+   <svg viewBox="0 0 120 120" width="100" height="100"><circle cx="60" cy="60" r="44" fill="none" stroke="#0D6EFD" stroke-width="20" stroke-dasharray="69 207" transform="rotate(-90 60 60)"/><circle cx="60" cy="60" r="44" fill="none" stroke="#F59E0B" stroke-width="20" stroke-dasharray="69 207" stroke-dashoffset="-69" transform="rotate(-90 60 60)"/><circle cx="60" cy="60" r="44" fill="none" stroke="#0F9D58" stroke-width="20" stroke-dasharray="69 207" stroke-dashoffset="-138" transform="rotate(-90 60 60)"/><circle cx="60" cy="60" r="44" fill="none" stroke="#7C5CFC" stroke-width="20" stroke-dasharray="69 207" stroke-dashoffset="-207" transform="rotate(-90 60 60)"/><text x="60" y="66" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="24">80</text></svg>
+   <div><div class="lab">Each student gets</div><div style="font:800 22px 'Bricolage Grotesque'">39 questions</div><div style="font:700 13px Figtree;color:#5C6880">80 marks in total</div></div>
+ </div>
+
+ <!-- floating: Excel templates -->
+ <div class="t3d" style="left:1150px;top:150px;width:200px;height:560px;transform-style:preserve-3d">
+   <div class="t3d tile shadow3" style="left:0;top:0;transform:translateZ(60px)"><div class="x" style="background:#0D6EFD">MCQ</div>Multiple choice<div style="color:#8B97AE;font:600 11.5px Figtree;margin-top:3px">template.xlsx</div></div>
+   <div class="t3d tile shadow3" style="left:26px;top:128px;transform:translateZ(100px)"><div class="x" style="background:#F59E0B">FIB</div>Fill in the blank<div style="color:#8B97AE;font:600 11.5px Figtree;margin-top:3px">template.xlsx</div></div>
+   <div class="t3d tile shadow3" style="left:0;top:256px;transform:translateZ(140px)"><div class="x" style="background:#0F9D58">SUB</div>Written answer<div style="color:#8B97AE;font:600 11.5px Figtree;margin-top:3px">template.xlsx</div></div>
+   <div class="t3d tile shadow3" style="left:26px;top:384px;transform:translateZ(180px)"><div class="x" style="background:#7C5CFC">DGM</div>Diagram<div style="color:#8B97AE;font:600 11.5px Figtree;margin-top:3px">template.xlsx</div></div>
+ </div>
+</div></div>
+<div class="tag"><span>Random pick per source</span><span>Also-accepted answers</span><span>Suggested alternatives</span><span>Excel templates + pictures</span></div>
+</body></html>

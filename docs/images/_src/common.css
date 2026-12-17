@@ -1,0 +1,24 @@
+@font-face{font-family:"Bricolage Grotesque";font-weight:200 800;src:url(assets/fonts/bricolage-grotesque-latin-wght-normal.woff2) format("woff2")}
+@font-face{font-family:"Figtree";font-weight:300 900;src:url(assets/fonts/figtree-latin-wght-normal.woff2) format("woff2")}
+:root{--brand:#0D6EFD;--violet:#7C5CFC;--teal:#0EA5A4;--amber:#F59E0B;--coral:#F76B5B;--emerald:#10B981;--pink:#EC4899;--ink:#0A1020;--muted:#5C6880;--line:#E2E8F3}
+*{box-sizing:border-box;margin:0}
+html,body{width:1920px;height:1080px;overflow:hidden;font-family:"Figtree",system-ui,sans-serif}
+body.dark{background:radial-gradient(1100px 700px at 78% 8%,rgba(13,110,253,.30),transparent 62%),radial-gradient(900px 600px at 8% 95%,rgba(124,92,252,.28),transparent 60%),radial-gradient(700px 500px at 50% 55%,rgba(14,165,164,.10),transparent 70%),#05070D;color:#E9EEFA}
+body.dark::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse at 50% 55%,#000 30%,transparent 75%)}
+.stage{position:absolute;inset:0;perspective:3200px;perspective-origin:50% 45%}
+.world{position:absolute;left:0;top:0;transform-style:preserve-3d}
+.box,.box>div{position:absolute}.box{transform-style:preserve-3d}
+.box>div{backface-visibility:visible}
+.lbl{position:absolute;transform:translate(-50%,-50%);font:700 15px/1.15 "Figtree";color:#fff;text-align:center;white-space:nowrap;text-shadow:0 2px 6px rgba(0,0,0,.55);pointer-events:none}
+.lbl small{display:block;font:600 11.5px "Figtree";opacity:.82;margin-top:3px}
+.title{position:absolute;left:70px;top:54px;z-index:5}
+.title .row{display:flex;align-items:center;gap:16px}.title img{width:58px;height:58px}
+.title h1{font:800 44px/1 "Bricolage Grotesque";letter-spacing:-.02em}
+.title h1 span{background:linear-gradient(90deg,#6EA8FE,#B3A1FF);-webkit-background-clip:text;color:transparent}
+.title p{margin-top:12px;font:500 19px "Figtree";color:#9FB0CF;max-width:640px;line-height:1.4}
+.foot{position:absolute;left:70px;bottom:40px;font:600 14px "Figtree";color:#7D8CAA;letter-spacing:.04em;z-index:5}
+.card{position:absolute;background:rgba(13,19,32,.78);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:14px 18px;backdrop-filter:blur(6px);box-shadow:0 20px 50px -20px rgba(0,0,0,.7);z-index:4}
+.card h3{font:800 17px "Bricolage Grotesque";display:flex;align-items:center;gap:10px}
+.card h3 i{width:12px;height:12px;border-radius:4px;display:inline-block}
+.card p{font:500 13.5px/1.4 "Figtree";color:#AEB9D0;margin-top:5px}
+svg.lines{position:absolute;inset:0;width:1920px;height:1080px;z-index:3;pointer-events:none}
